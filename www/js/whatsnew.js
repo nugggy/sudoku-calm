@@ -2,6 +2,10 @@
 // tools/release.mjs uses the same text for the GitHub release notes (it will not publish a version missing here).
 // Keep each line short and plain: what was added or changed, from the player's point of view.
 export const WHATS_NEW = [
+  { v: '1.27.0', items: [
+    'Meowdoku: 1,000 new levels after level 1,000, with harder 12×12 boards and new 13×13 boards.',
+    'Meowdoku: crossed-out squares are darker and bolder.',
+  ] },
   { v: '1.26.0', items: [
     'New in Play Together: Ludo. Roll a 6 to bring your pawns out, race all four round the board and up your home column, and send the other player\'s pawns back to their corner. Play on one phone, on two phones or against the computer at easy, medium or hard.',
     'New: Tumble Coach. Learn 32 gymnastics and freestyle skills step by step, from body shapes and rolls to cartwheels, walkovers, leaps and vaults. Watch the coach figure play each skill or pause on any step, slow it down, flip it to your other side, and tick off what you can do.',

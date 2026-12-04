@@ -1,5 +1,6 @@
 // Builds www/levels/meow-levels.json: Meowdoku levels ordered from easiest to hardest.
 // Usage: node tools/gen-meow-levels.mjs [--quick]
+// Note: a full rebuild replaces the 12x12 and 13x13 levels that tools/gen-meow-extra.mjs appended after level 1,000.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { generateLevel, encodeLevel, countSolutions, gradeLevel, decodeLevel } from '../www/js/meow-engine.js';
 

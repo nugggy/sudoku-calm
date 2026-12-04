@@ -31,7 +31,7 @@ export async function loadLevels() {
   } catch { levelList = []; }
   return levelList;
 }
-export const TOTAL_LEVELS_LABEL = () => (levelList ? levelList.length : 1000);
+export const TOTAL_LEVELS_LABEL = () => (levelList ? levelList.length : 2000);
 export function sizeOfLevel(idx) {
   if (levelList && idx < levelList.length) return +levelList[idx].split(':')[0];
   return 11; // endless levels after the pre-built set

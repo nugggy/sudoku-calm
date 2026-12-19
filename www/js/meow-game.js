@@ -57,7 +57,7 @@ export function meowHelp() {
     </div>
     <p>Tap a cell to cross it out, and tap it again later to clear it. Drag across cells to cross out lots at once.</p>
     <p>To place a cat, <b>double-tap</b> a cell quickly. Tapping a crossed-out cell again later never turns it into a cat.</p>
-    <p>Tap a cat you've placed to light up its row, column and the cells around it. Tap it again to switch that off.</p>
+    <p>Tap a cat you've placed to light up its row, column, colour region and the cells around it. Tap it again to switch that off.</p>
     <p>You have <b>3 lives</b> on each level. A cat in the wrong cell costs a life and that cell gets crossed out.</p>
     <p>Stuck? The hint button finds mistakes first, then shows you the next logical move and why it works. You never need to guess.</p>
   </div><button class="meow-btn" data-x>Let's play</button>`, { onMount: (n, close) => $('[data-x]', n).onclick = close });
@@ -125,7 +125,7 @@ export function meowGameScreen(app, { idx }) {
   state.forEach((s, i) => { if (s === CAT && !isSol(i)) state[i] = UNKNOWN; });
   const cur = () => (m.current = { idx, state, history, elapsed, lives });
   let done = false, tick = null, hint = null;
-  let spot = -1; // a tapped cat: its row, column and neighbours light up until it is tapped again
+  let spot = -1; // a tapped cat: its row, column, region and neighbours light up until it is tapped again
 
   const root = el(`<section class="screen meow-theme meow-game">
     <header class="meow-header">
@@ -194,7 +194,7 @@ export function meowGameScreen(app, { idx }) {
       c.classList.toggle('hint', !!hint && hint.cells.includes(i));
       c.classList.toggle('focus', !!hint && !!hint.focus && hint.focus.includes(i) && !hint.cells.includes(i));
       c.classList.toggle('spot', i === spot);
-      c.classList.toggle('line', spot >= 0 && i !== spot && (((i / n) | 0) === sr || i % n === sc));
+      c.classList.toggle('line', spot >= 0 && i !== spot && (((i / n) | 0) === sr || i % n === sc || regions[i] === regions[spot]));
       c.classList.toggle('near', !!near && near.has(i));
     });
     q('got').textContent = state.filter((s) => s === CAT).length;

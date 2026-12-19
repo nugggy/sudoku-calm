@@ -2,6 +2,9 @@
 // tools/release.mjs uses the same text for the GitHub release notes (it will not publish a version missing here).
 // Keep each line short and plain: what was added or changed, from the player's point of view.
 export const WHATS_NEW = [
+  { v: '1.28.0', items: [
+    'Meowdoku: tap a cat you\'ve placed to light up its row and column and ring the squares around it, so you can see where other cats can\'t go. Tap it again to switch it off.',
+  ] },
   { v: '1.27.0', items: [
     'Meowdoku: 1,000 new levels after level 1,000, with harder 12×12 boards and new 13×13 boards.',
     'Meowdoku: crossed-out squares are darker and bolder.',

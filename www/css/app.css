@@ -374,6 +374,10 @@ h1, h2, h3, p { margin: 0; }
 .mcell.hint { animation: glow 1s ease-in-out infinite; z-index: 1; }
 @keyframes glow { 50% { box-shadow: 0 0 0 4px #fff, 0 0 14px 6px #ffcb47; transform: scale(1.04); } }
 .mcell.focus { filter: brightness(1.12) saturate(.8); }
+/* spotlight on a tapped cat: its row and column lighten, the cells touching it get a ring */
+.mcell.line, .mcell.near { background-image: linear-gradient(rgba(255, 255, 255, .42), rgba(255, 255, 255, .42)) !important; }
+.mcell.near { box-shadow: inset 0 0 0 3px #f08a4b; }
+.mcell.spot { box-shadow: 0 0 0 3px #fff, 0 0 10px 4px #f08a4b; z-index: 1; overflow: visible; }
 .mcell.win img { animation: dance .6s ease-in-out infinite alternate; }
 .mboard { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .mcell.wrong { animation: wrong-cell .5s; }
@@ -384,6 +388,8 @@ h1, h2, h3, p { margin: 0; }
 .mboard.cb { gap: 0; --mwall: #4a3a32; }
 :root[data-theme="dark"] .mboard.cb { --mwall: #1c1715; }
 .mboard.cb .mcell { border-radius: 0; box-shadow: var(--rb); }
+.mboard.cb .mcell.near { box-shadow: inset 0 0 0 3px #f08a4b, var(--rb); }
+.mboard.cb .mcell.spot { box-shadow: 0 0 0 3px #fff, 0 0 10px 4px #f08a4b, var(--rb); }
 .msym { position: absolute; top: 5%; left: 5%; width: 26%; height: 26%; pointer-events: none; }
 .msym svg { display: block; width: 100%; height: 100%; }
 .meow-lives { display: flex; gap: 1px; flex-shrink: 0; }

@@ -1,4 +1,5 @@
-// Meowdoku: home tab, game screen, level map and cat collection.
+// Woofdoku (was Meowdoku): home tab, game screen, level map and dog collection.
+// Code and saved data keep the old "meow" names so players keep their progress.
 import { decodeLevel, generateLevel, conflicts, findHint, neighbours8, UNKNOWN, CROSS, CAT } from './meow-engine.js';
 import { store, save, fmtTime } from './store.js';
 import { icon } from './icons.js';
@@ -6,19 +7,19 @@ import { el, $, $$, sheet, confetti, toast } from './ui.js';
 import { sfx, buzz } from './sound.js';
 import { cbOn, symbolFor, symbolSvg } from './cb.js';
 
-export const CATS = [
-  { img: 'cat01.svg', name: 'Mango' }, { img: 'cat02.svg', name: 'Biscuit' }, { img: 'cat03.svg', name: 'Pepper' },
-  { img: 'cat04.svg', name: 'Rosie' }, { img: 'cat05.svg', name: 'Smudge' }, { img: 'cat06.svg', name: 'Patches' },
-  { img: 'cat07.svg', name: 'Ziggy' }, { img: 'cat08.svg', name: 'Shadow' }, { img: 'cat09.svg', name: 'Misty' },
-  { img: 'cat10.svg', name: 'Grumbles' }, { img: 'cat11.svg', name: 'Toffee' }, { img: 'cat12.svg', name: 'Cocoa' },
-  { img: 'cat13.svg', name: 'Tiger' }, { img: 'cat14.svg', name: 'Leo' },
+export const DOGS = [
+  { img: 'dog01.svg', name: 'Biscuit' }, { img: 'dog02.svg', name: 'Rusty' }, { img: 'dog03.svg', name: 'Pepper' },
+  { img: 'dog04.svg', name: 'Max' }, { img: 'dog05.svg', name: 'Blue' }, { img: 'dog06.svg', name: 'Coco' },
+  { img: 'dog07.svg', name: 'Ziggy' }, { img: 'dog08.svg', name: 'Pip' }, { img: 'dog09.svg', name: 'Shadow' },
+  { img: 'dog10.svg', name: 'Waffles' }, { img: 'dog11.svg', name: 'Honey' }, { img: 'dog12.svg', name: 'Teddy' },
+  { img: 'dog13.svg', name: 'Patch' }, { img: 'dog14.svg', name: 'Duke' },
 ];
-const UNLOCK_EVERY = 10; // a new cat every 10 levels
-const LIVES = 3;         // wrong cats allowed per level
-const DOUBLE_MS = 400;   // two taps on one cell within this time place a cat; a later second tap only clears the cross
+const UNLOCK_EVERY = 10; // a new dog every 10 levels
+const LIVES = 3;         // wrong dogs allowed per level
+const DOUBLE_MS = 400;   // two taps on one cell within this time place a dog; a later second tap only clears the cross
 const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21C5 16.3 2 12.6 2 8.6 2 5.5 4.4 3.2 7.3 3.2c1.9 0 3.6 1 4.7 2.6 1.1-1.6 2.8-2.6 4.7-2.6 2.9 0 5.3 2.3 5.3 5.4 0 4-3 7.7-10 12.4z"/></svg>';
-export const catUnlocked = (k) => store.meow.level >= k * UNLOCK_EVERY;
-export const catSrc = (k = store.meow.cat) => `img/art/cats/${CATS[k].img}`;
+export const dogUnlocked = (k) => store.meow.level >= k * UNLOCK_EVERY;
+export const dogSrc = (k = store.meow.cat) => `img/art/dogs/${DOGS[k].img}`;
 
 const COLOURS = ['#e3bb45', '#e8a7c0', '#9b80d6', '#c4678c', '#7cc4a4', '#7fb2e5', '#f0956a', '#b5cf6b', '#a0764e', '#a9a9d9', '#6fc3c9', '#e35d5b', '#90a4ae'];
 
@@ -31,7 +32,7 @@ export async function loadLevels() {
   } catch { levelList = []; }
   return levelList;
 }
-export const TOTAL_LEVELS_LABEL = () => (levelList ? levelList.length : 2000);
+export const TOTAL_LEVELS_LABEL = () => (levelList ? levelList.length : 3000);
 export function sizeOfLevel(idx) {
   if (levelList && idx < levelList.length) return +levelList[idx].split(':')[0];
   return 11; // endless levels after the pre-built set
@@ -45,21 +46,21 @@ function getLevel(idx) {
 
 // ---------- Help ----------
 export function meowHelp() {
-  const cat = catSrc();
+  const dog = dogSrc();
   sheet(`<h2>How to play</h2><div class="help-body">
-    <p>Place one cat in every <b>row</b>, every <b>column</b> and every <b>colour region</b>.</p>${cbOn() ? `
+    <p>Place one dog in every <b>row</b>, every <b>column</b> and every <b>colour region</b>.</p>${cbOn() ? `
     <p>Each region has a thick outline and its own small symbol in the corner of every cell.</p>` : ''}
-    <p>Cats need personal space. Two cats can never touch, not even corner to corner.</p>
+    <p>Dogs need their own patch of yard. Two dogs can never touch, not even corner to corner.</p>
     <div class="demo">
       <div><span></span>Empty</div>
       <div><span style="color:#5a4a42">${icon.x.replace('<svg', '<svg width="20" height="20" style="opacity:.6"')}</span>Tap</div>
-      <div><span><img src="${cat}" alt=""></span>Double-tap</div>
+      <div><span><img src="${dog}" alt=""></span>Double-tap</div>
     </div>
     <p>Tap a cell to cross it out, and tap it again later to clear it. Drag across cells to cross out lots at once.</p>
-    <p>To place a cat, <b>double-tap</b> a cell quickly. Tapping a crossed-out cell again later never turns it into a cat.</p>
-    <p>Tap a cat you've placed to light up its row, column, colour region and the cells around it. Tap it again to switch that off.</p>
-    <p>You have <b>3 lives</b> on each level. A cat in the wrong cell costs a life and that cell gets crossed out.</p>
-    <p>Stuck? The hint button finds mistakes first, then shows you the next logical move and why it works. You never need to guess.</p>
+    <p>To place a dog, <b>double-tap</b> a cell quickly. Tapping a crossed-out cell again later never turns it into a dog.</p>
+    <p>Tap a dog you've placed to light up its row, column, colour region and the cells around it. Tap it again to switch that off.</p>
+    <p>You have <b>3 lives</b> on each level. A dog in the wrong cell costs a life and that cell gets crossed out.</p>
+    <p>Stuck? The hint button finds mistakes first, then shows you the next logical move and why it works. Later boards need longer chains of reasoning, but you never need to guess.</p>
   </div><button class="meow-btn" data-x>Let's play</button>`, { onMount: (n, close) => $('[data-x]', n).onclick = close });
 }
 
@@ -76,12 +77,12 @@ export function meowHomeScreen(app) {
     const m = store.meow;
     const lvl = m.level;
     const n = sizeOfLevel(lvl);
-    const unlocked = CATS.filter((_, k) => catUnlocked(k)).length;
-    const nextUnlock = CATS.findIndex((_, k) => !catUnlocked(k));
+    const unlocked = DOGS.filter((_, k) => dogUnlocked(k)).length;
+    const nextUnlock = DOGS.findIndex((_, k) => !dogUnlocked(k));
     const resume = m.current && m.current.idx === lvl;
     body.innerHTML = `
-      <div class="meow-home-hero"><img src="${catSrc()}" alt=""><h1>Meowdoku</h1><p>Level ${lvl + 1} · ${n}×${n} board</p></div>
-      <button class="meow-btn" data-act="play">${resume ? 'Continue' : 'Play'} level ${lvl + 1}<small>${resume ? fmtTime(m.current.elapsed) : 'One cat per row, column and colour'}</small></button>
+      <div class="meow-home-hero"><img src="${dogSrc()}" alt=""><h1>Woofdoku</h1><p>Level ${lvl + 1} · ${n}×${n} board</p></div>
+      <button class="meow-btn" data-act="play">${resume ? 'Continue' : 'Play'} level ${lvl + 1}<small>${resume ? fmtTime(m.current.elapsed) : 'One dog per row, column and colour'}</small></button>
       <div style="height:14px"></div>
       <div class="meow-card" style="display:flex;align-items:center;gap:14px">
         <img src="img/art/ui/paw-prints.svg" alt="" style="width:48px;height:48px">
@@ -90,7 +91,7 @@ export function meowHomeScreen(app) {
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
         <button class="meow-btn alt" data-act="levels">Levels<small>Replay any solved board</small></button>
-        <button class="meow-btn alt" data-act="cats">Cats ${unlocked}/${CATS.length}<small>${nextUnlock < 0 ? 'All collected' : `Next at level ${nextUnlock * UNLOCK_EVERY}`}</small></button>
+        <button class="meow-btn alt" data-act="cats">Dogs ${unlocked}/${DOGS.length}<small>${nextUnlock < 0 ? 'All collected' : `Next at level ${nextUnlock * UNLOCK_EVERY}`}</small></button>
       </div>
       <div class="section-title">Your record</div>
       <div class="meow-card">
@@ -121,22 +122,22 @@ export function meowGameScreen(app, { idx }) {
   let state, history, elapsed, lives;
   if (m.current && m.current.idx === idx && m.current.state.length === n * n) ({ state, history, elapsed, lives = LIVES } = m.current);
   else { state = new Array(n * n).fill(UNKNOWN); history = []; elapsed = 0; lives = LIVES; }
-  // cats only ever go where they belong; games saved before lives existed may still hold wrong ones
+  // dogs only ever go where they belong; games saved before lives existed may still hold wrong ones
   state.forEach((s, i) => { if (s === CAT && !isSol(i)) state[i] = UNKNOWN; });
   const cur = () => (m.current = { idx, state, history, elapsed, lives });
   let done = false, tick = null, hint = null;
-  let spot = -1; // a tapped cat: its row, column, region and neighbours light up until it is tapped again
+  let spot = -1; // a tapped dog: its row, column, region and neighbours light up until it is tapped again
 
   const root = el(`<section class="screen meow-theme meow-game">
     <header class="meow-header">
       <button class="icon-btn" data-act="back" aria-label="Back">${icon.back}</button>
-      <div class="cat-count"><img src="${catSrc()}" alt=""><span><span class="got" data-el="got">0</span>/${n}</span></div>
+      <div class="cat-count"><img src="${dogSrc()}" alt=""><span><span class="got" data-el="got">0</span>/${n}</span></div>
       <div class="meow-lives" data-el="lives" aria-label="Lives"></div>
       <div class="title">Level ${idx + 1}</div>
       <button class="round-btn" data-act="help" aria-label="How to play">${icon.help}</button>
       <button class="round-btn" data-act="settings" aria-label="Settings">${icon.gear}</button>
     </header>
-    <div class="rules"><div>1 cat in each colour region</div><div>1 cat in every row and column</div><div>Cats can't touch, even diagonally</div></div>
+    <div class="rules"><div>1 dog in each colour region</div><div>1 dog in every row and column</div><div>Dogs can't touch, even diagonally</div></div>
     <div class="mboard-wrap"><div class="mboard" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-template-rows:repeat(${n},minmax(0,1fr));--mgap:${n > 10 ? 2 : n > 8 ? 3 : n > 6 ? 4 : 6}px;--mrad:${n > 10 ? 4 : n > 8 ? 5 : 8}px"></div></div>
     <div class="meow-hint" data-el="hint"><img src="img/art/ui/light-bulb.svg" alt=""><span data-el="hint-text"></span><button class="pill-btn" data-act="apply" style="flex-shrink:0;background:#f08a4b">Do it</button></div>
     <div class="meow-tools">
@@ -178,7 +179,7 @@ export function meowGameScreen(app, { idx }) {
   function render() {
     const bad = conflicts(n, regions, state);
     const blocked = S.meowAutoX ? blockedCells() : null;
-    const src = catSrc();
+    const src = dogSrc();
     if (spot >= 0 && (done || state[spot] !== CAT)) spot = -1;
     const near = spot >= 0 ? new Set(neighbours8(n, spot)) : null;
     const sr = (spot / n) | 0, sc = spot % n;
@@ -187,7 +188,7 @@ export function meowGameScreen(app, { idx }) {
       const want = s === CAT ? 'cat' : s === CROSS ? 'x' : blocked && blocked.has(i) ? 'dot' : '';
       if (c.dataset.show !== want) {
         c.dataset.show = want;
-        c.innerHTML = sym(i) + (want === 'cat' ? `<img src="${src}" alt="cat">` : want === 'x' ? `<span class="x" style="color:#000">${icon.x}</span>` : want === 'dot' ? '<span class="dot"></span>' : '');
+        c.innerHTML = sym(i) + (want === 'cat' ? `<img src="${src}" alt="dog">` : want === 'x' ? `<span class="x" style="color:#000">${icon.x}</span>` : want === 'dot' ? '<span class="dot"></span>' : '');
         if (want === 'x') c.querySelector('.x svg').style.cssText = 'width:100%;height:100%';
       }
       c.classList.toggle('bad', bad.has(i));
@@ -232,45 +233,45 @@ export function meowGameScreen(app, { idx }) {
     if (cats !== n || conflicts(n, regions, state).size) return;
     done = true; stopTimer();
     const firstTime = idx >= m.level;
-    const beforeUnlocked = CATS.filter((_, k) => catUnlocked(k)).length;
+    const beforeUnlocked = DOGS.filter((_, k) => dogUnlocked(k)).length;
     m.totalTime += elapsed;
     if (!m.best[idx] || elapsed < m.best[idx]) m.best[idx] = elapsed;
     if (firstTime) m.level = idx + 1;
     m.current = null;
     save(true);
-    const newCat = CATS.findIndex((_, k) => catUnlocked(k) && k >= beforeUnlocked);
+    const newDog = DOGS.findIndex((_, k) => dogUnlocked(k) && k >= beforeUnlocked);
     cells.forEach((c, i) => { if (state[i] === CAT) setTimeout(() => c.classList.add('win'), 80 * ((i / n) | 0)); });
-    sfx.meowWin();
+    sfx.woofWin();
     setTimeout(() => {
       confetti();
       const node = el(`<div class="meow-win"><div class="box">
-        <img src="${catSrc()}" alt="">
-        <h2>Purr-fect!</h2>
+        <img src="${dogSrc()}" alt="">
+        <h2>Paw-some!</h2>
         <p>Level ${idx + 1} solved in ${fmtTime(elapsed)}</p>
-        ${newCat >= 0 ? `<div class="unlock"><img src="${catSrc(newCat)}" alt=""><div>New cat unlocked<br><span style="font-weight:400;opacity:.75">${CATS[newCat].name} joined your collection</span></div></div>` : ''}
+        ${newDog >= 0 ? `<div class="unlock"><img src="${dogSrc(newDog)}" alt=""><div>New dog unlocked<br><span style="font-weight:400;opacity:.75">${DOGS[newDog].name} joined your pack</span></div></div>` : ''}
         <div class="stack" style="display:flex;flex-direction:column;gap:10px">
           <button class="meow-btn" data-act="next">Next level</button>
-          ${newCat >= 0 ? '<button class="meow-btn alt" data-act="use">Play with ' + CATS[newCat].name + '</button>' : ''}
+          ${newDog >= 0 ? '<button class="meow-btn alt" data-act="use">Play with ' + DOGS[newDog].name + '</button>' : ''}
           <button class="meow-btn alt" data-act="home">Back</button>
         </div></div></div>`);
       document.getElementById('overlay-root').appendChild(node);
       node.addEventListener('click', (e) => {
         const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
         node.remove();
-        if (a === 'use') { m.cat = newCat; save(); app.replace('meowgame', { idx: idx + 1 }); }
+        if (a === 'use') { m.cat = newDog; save(); app.replace('meowgame', { idx: idx + 1 }); }
         else if (a === 'next') app.replace('meowgame', { idx: idx + 1 });
         else app.back();
       });
     }, 900);
   }
 
-  // ---------- Input: tap crosses out, a quick double-tap places a cat, drag paints crosses ----------
+  // ---------- Input: tap crosses out, a quick double-tap places a dog, drag paints crosses ----------
   let gesture = null, lastTap = null;
   function tryCat(i) {
     clearHint();
     const s = state[i];
-    if (isSol(i)) { state[i] = CAT; sfx.cat(); buzz(12); commit([[i, s]]); return; }
-    // wrong cell: the cat won't stay, the cell is crossed out, and a life is gone
+    if (isSol(i)) { state[i] = CAT; sfx.dog(); buzz(12); commit([[i, s]]); return; }
+    // wrong cell: the dog won't stay, the cell is crossed out, and a life is gone
     lives = Math.max(0, lives - 1);
     state[i] = CROSS;
     sfx.error(); buzz([60, 40, 60]);
@@ -286,9 +287,9 @@ export function meowGameScreen(app, { idx }) {
     document.getElementById('toast').classList.remove('show'); // the "lives left" note no longer applies
     setTimeout(() => {
       const node = el(`<div class="meow-win"><div class="box">
-        <img src="${catSrc()}" alt="" style="animation:none">
+        <img src="${dogSrc()}" alt="" style="animation:none">
         <h2>Out of lives</h2>
-        <p>Three cats went in the wrong place. Have another go at level ${idx + 1}.</p>
+        <p>Three dogs went in the wrong place. Have another go at level ${idx + 1}.</p>
         <div class="stack" style="display:flex;flex-direction:column;gap:10px">
           <button class="meow-btn" data-act="again">Try again</button>
           <button class="meow-btn alt" data-act="home">Back</button>
@@ -331,7 +332,7 @@ export function meowGameScreen(app, { idx }) {
     if (gs.moved) { commit(gs.changes); return; }
     const i = gs.start, s = state[i], now = performance.now();
     if (s === CAT) { lastTap = null; spot = spot === i ? -1 : i; sfx.tap(); render(); return; }
-    // second tap in quick succession: take back the first tap's change, then try a cat
+    // second tap in quick succession: take back the first tap's change, then try a dog
     if (lastTap && lastTap.i === i && now - lastTap.at < DOUBLE_MS) {
       const first = lastTap; lastTap = null;
       const h = history[history.length - 1];
@@ -345,11 +346,11 @@ export function meowGameScreen(app, { idx }) {
     if (s === UNKNOWN) sfx.cross(); else sfx.tap();
     lastTap = { i, at: now, was: s };
     commit([[i, s]]);
-    // a slow second tap only clears the cross, so remind them a few times how cats go in
+    // a slow second tap only clears the cross, so remind them a few times how dogs go in
     // (waits a moment, so the tip doesn't show when this tap turns out to be the start of a double-tap)
     if (s === CROSS && (m.dblTips || 0) < 3) {
       const t = lastTap;
-      setTimeout(() => { if (lastTap === t && !done) { m.dblTips = (m.dblTips || 0) + 1; save(); toast('To place a cat, double-tap a cell quickly', 2600); } }, DOUBLE_MS);
+      setTimeout(() => { if (lastTap === t && !done) { m.dblTips = (m.dblTips || 0) + 1; save(); toast('To place a dog, double-tap a cell quickly', 2600); } }, DOUBLE_MS);
     }
   };
   boardEl.addEventListener('pointerup', end);
@@ -362,7 +363,7 @@ export function meowGameScreen(app, { idx }) {
     m.hints++; save();
     sfx.hint();
     q('hint-text').textContent = h.message;
-    $('[data-act="apply"]', root).textContent = h.kind === 'mistake' ? 'Fix it' : h.kind === 'cat' ? 'Place cat' : 'Cross out';
+    $('[data-act="apply"]', root).textContent = h.kind === 'mistake' ? 'Fix it' : h.kind === 'cat' ? 'Place dog' : 'Cross out';
     q('hint').classList.add('show');
     render();
   }
@@ -373,7 +374,7 @@ export function meowGameScreen(app, { idx }) {
       const target = hint.kind === 'mistake' ? (state[i] === CAT ? UNKNOWN : CAT) : hint.kind === 'cat' ? CAT : CROSS;
       if (state[i] !== target) { changes.push([i, state[i]]); state[i] = target; }
     }
-    if (hint.kind === 'cat') sfx.cat(); else sfx.cross();
+    if (hint.kind === 'cat') sfx.dog(); else sfx.cross();
     clearHint();
     commit(changes);
   }
@@ -442,24 +443,24 @@ export function meowLevelsScreen(app) {
   return { root };
 }
 
-// ---------- Cat collection ----------
+// ---------- Dog collection ----------
 export function meowCatsScreen(app) {
   const root = el(`<section class="screen meow-theme">
-    <header class="topbar"><button class="icon-btn" data-act="back" aria-label="Back">${icon.back}</button><div class="title">Cat collection</div><div class="spacer"></div></header>
-    <div class="scroll"><p style="opacity:.7;margin:4px 4px 14px">Solve levels to adopt new cats. Tap a cat to play with it.</p><div class="cat-grid"></div></div></section>`);
+    <header class="topbar"><button class="icon-btn" data-act="back" aria-label="Back">${icon.back}</button><div class="title">Dog collection</div><div class="spacer"></div></header>
+    <div class="scroll"><p style="opacity:.7;margin:4px 4px 14px">Solve levels to adopt new dogs. Tap a dog to play with it.</p><div class="cat-grid"></div></div></section>`);
   const grid = $('.cat-grid', root);
   function render() {
-    grid.innerHTML = CATS.map((c, k) => {
-      const un = catUnlocked(k);
-      return `<button class="cat-tile ${un ? '' : 'locked'} ${store.meow.cat === k ? 'on' : ''}" data-k="${k}"><img src="img/art/cats/${c.img}" alt="">${un ? c.name : `Level ${k * UNLOCK_EVERY}`}</button>`;
+    grid.innerHTML = DOGS.map((c, k) => {
+      const un = dogUnlocked(k);
+      return `<button class="cat-tile ${un ? '' : 'locked'} ${store.meow.cat === k ? 'on' : ''}" data-k="${k}"><img src="img/art/dogs/${c.img}" alt="">${un ? c.name : `Level ${k * UNLOCK_EVERY}`}</button>`;
     }).join('');
   }
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-act="back"]')) return app.back();
     const t = e.target.closest('[data-k]'); if (!t) return;
     const k = +t.dataset.k;
-    if (!catUnlocked(k)) { toast(`Solve level ${k * UNLOCK_EVERY} to adopt this cat`); return; }
-    store.meow.cat = k; save(); sfx.cat(); render();
+    if (!dogUnlocked(k)) { toast(`Solve level ${k * UNLOCK_EVERY} to adopt this dog`); return; }
+    store.meow.cat = k; save(); sfx.dog(); render();
   });
   render();
   return { root };

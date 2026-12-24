@@ -55,6 +55,25 @@ function mew(delay = 0, pitch = 1) {
   o.start(t); o.stop(t + 0.5);
 }
 
+// A small, friendly "woof": a quick low sawtooth that pops up and drops, through a muffled vowel filter.
+function woof(delay = 0, pitch = 1) {
+  const c = ac(); if (!c) return;
+  const t = c.currentTime + delay;
+  const o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(260 * pitch, t);
+  o.frequency.exponentialRampToValueAtTime(420 * pitch, t + 0.04);
+  o.frequency.exponentialRampToValueAtTime(170 * pitch, t + 0.2);
+  f.type = 'bandpass'; f.Q.value = 3;
+  f.frequency.setValueAtTime(1100, t);
+  f.frequency.linearRampToValueAtTime(600, t + 0.2);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.3, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+  o.connect(f).connect(g).connect(c.destination);
+  o.start(t); o.stop(t + 0.25);
+}
+
 const on = () => store.settings.sound;
 let lastPaint = 0;
 
@@ -75,6 +94,8 @@ export const sfx = {
   colourDone() { if (on()) [660, 880, 1320].forEach((f, i) => tone(f, 0.25, { delay: i * 0.08, vol: 0.06 })); buzz(25); },
   cross() { if (on()) tone(420, 0.05, { vol: 0.05, type: 'triangle' }); },
   cat() { if (on()) mew(0, 0.9 + Math.random() * 0.25); },
+  dog() { if (on()) woof(0, 0.9 + Math.random() * 0.25); },
+  woofWin() { if (on()) { woof(0, 1.1); woof(0.22, 1.3); [784, 988, 1319].forEach((f, i) => tone(f, 0.3, { delay: 0.6 + i * 0.09, vol: 0.07, type: 'triangle' })); } buzz([40, 60, 40]); },
   meowWin() { if (on()) { mew(0, 1); mew(0.35, 1.25); [784, 988, 1319].forEach((f, i) => tone(f, 0.3, { delay: 0.7 + i * 0.09, vol: 0.07, type: 'triangle' })); } buzz([40, 60, 40]); },
 };
 

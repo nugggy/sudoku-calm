@@ -5,7 +5,7 @@ import { store, save } from './store.js';
 import { icon } from './icons.js';
 import { el, $, $$, sheet, esc, confetti } from './ui.js';
 import { sfx } from './sound.js';
-import { snd, buzz } from './yeti/kit.js';
+import { snd, buzz } from './game-snd.js';
 import { cbOn } from './cb.js';
 import { COLS, rowLen, cellX, cellY, get, count, trace, place, points, level, LEVEL_COUNT, pushRows, nextColour, seeded, lowest, starsFor } from './bubble-engine.js';
 

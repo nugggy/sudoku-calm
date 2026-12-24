@@ -2,6 +2,12 @@
 // tools/release.mjs uses the same text for the GitHub release notes (it will not publish a version missing here).
 // Keep each line short and plain: what was added or changed, from the player's point of view.
 export const WHATS_NEW = [
+  { v: '1.30.0', items: [
+    'Meowdoku is now Woofdoku. The cats have gone home and 14 new dogs have moved in, from Biscuit the golden retriever to Duke the shepherd. Your level and progress are kept.',
+    'Woofdoku: levels from 1,716 onwards are new and much harder. They need chains of reasoning ("if a dog went here, what would it force?"), not more dogs, and the boards mix sizes from 8×8 to 12×12 so they look different. Hints explain the new step too.',
+    'Woofdoku: now 3,000 levels.',
+    'Removed: Tumble Coach, Sweet Drop, Moto Mania, Turtle Bay, Marvel Heroes and Yeti Games.',
+  ] },
   { v: '1.29.0', items: [
     'Meowdoku: tapping a placed cat now also lights up its colour region.',
   ] },

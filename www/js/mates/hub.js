@@ -7,7 +7,7 @@ import { icon } from '../icons.js';
 import { el, $, $$, sheet, esc, confetti, toast, closeTopOverlay } from '../ui.js';
 import { sfx } from '../sound.js';
 import { native } from '../native.js';
-import { snd, buzz } from '../yeti/kit.js';
+import { snd, buzz } from '../game-snd.js';
 import { makeWorld, STEP } from './engine.js';
 import { Cam, Parts, render, eventFx, COLOURS, NAMES } from './draw.js';
 import { createInput, menuPad } from './input.js';

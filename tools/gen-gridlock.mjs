@@ -102,11 +102,8 @@ if (!isMainThread) {
     if (cache) writeFileSync(cache, JSON.stringify(found));
   }
   // dedupe, keeping the layout's optimal count
-  // and leave out boards that Villain Lockdown already uses
-  const { LOCKDOWN } = await import('../www/js/hero/lockdown-levels.js');
-  const lockdown = new Set(LOCKDOWN.map((l) => normalise(l.board)));
   const pool = new Map();
-  for (const [b, m] of found) { const k = normalise(b); if (!pool.has(k) && !lockdown.has(k)) pool.set(k, m); }
+  for (const [b, m] of found) { const k = normalise(b); if (!pool.has(k)) pool.set(k, m); }
   const byMoves = new Map();
   for (const [b, m] of pool) { if (!byMoves.has(m)) byMoves.set(m, []); byMoves.get(m).push(b); }
   const hist = [...byMoves.keys()].sort((a, b) => a - b).map((m) => `${m}:${byMoves.get(m).length}`).join(' ');

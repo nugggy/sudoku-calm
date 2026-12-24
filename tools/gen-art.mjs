@@ -1,5 +1,5 @@
-// Draws GameHub's original cartoon art as SVG files: dialog pictures, cat faces and Mahjong tile faces.
-// Run with: node tools/gen-art.mjs   (writes www/img/art/{ui,cats,mahjong}/*.svg)
+// Draws GameHub's original cartoon art as SVG files: dialog pictures, cat and dog faces and Mahjong tile faces.
+// Run with: node tools/gen-art.mjs   (writes www/img/art/{ui,cats,dogs,mahjong}/*.svg)
 // One house style: flat colours, a soft shadow crescent on the lower right, a small shine on the upper left
 // and a warm dark outline. Every file has a viewBox plus explicit width and height so it also draws on a canvas.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -378,6 +378,86 @@ const CATS = [
     pattern: () => '<path d="M58 40 L64 52 L70 40" fill="#e8a43a"/>' },
 ];
 
+// ---------- Dogs ----------
+// One parametric dog head for the Woofdoku collection. Same house style as the cats, with a big snout and nose,
+// no whiskers, and three ear styles: floppy ears hanging down, pointy ears standing up, and small folded ears.
+function dogHead(c) {
+  const fur = c.fur, furD = c.furD || dk(fur, 0.28), earCol = c.earFur || fur;
+  const head = 'M64 34 C96 34 112 52 112 76 C112 100 92 114 64 114 C36 114 16 100 16 76 C16 52 32 34 64 34 Z';
+  let s = '';
+  if (c.ruff) for (const [x, y, r] of [[24, 46, 16], [40, 30, 16], [64, 24, 17], [88, 30, 16], [104, 46, 16], [112, 70, 14], [16, 70, 14]]) s += sh(`<circle cx="${x}" cy="${y}" r="${r}"/>`, c.ruff, { dx: 2, dy: 3 });
+  if (c.ears === 'up') {
+    for (const sx of [-1, 1]) {
+      s += sh(`<path d="${roundPoly([[64 + sx * 48, 70], [64 + sx * 40, 6], [64 + sx * 6, 42]], 12)}"/>`, earCol, { dx: sx * 3, dy: 3 });
+      s += `<path d="${roundPoly([[64 + sx * 40, 56], [64 + sx * 37, 20], [64 + sx * 16, 42]], 8)}" fill="${c.earIn || '#ffadc4'}"/>`;
+    }
+  }
+  // head with pattern clipped inside, plus the shadow crescent
+  s += `<clipPath id="head"><path d="${head}"/></clipPath><g clip-path="url(#head)"><path d="${head}" fill="${fur}"/>${c.pattern ? c.pattern(furD) : ''}`;
+  const shifted = head.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, a, b) => `${+a - 6} ${+b - 7}`);
+  s += `<path d="M0 0 H128 V128 H0 Z ${shifted}" fill="#2a1838" fill-opacity=".14" fill-rule="evenodd"/></g>`;
+  s += `<path d="${head}" ${stroke()}/>`;
+  // snout
+  const snout = c.snout || lt(fur, 0.55);
+  s += sh('<path d="M64 74 C82 74 94 84 94 96 C94 108 80 114 64 114 C48 114 34 108 34 96 C34 84 46 74 64 74 Z"/>', snout, { dx: 3, dy: 4, sw: 4 });
+  if (c.ears === 'flop' || c.ears === 'fold') {
+    for (const sx of [-1, 1]) {
+      const X = (x) => f(64 + sx * (64 - x));
+      const d = c.ears === 'flop'
+        ? `M${X(40)} 42 C${X(22)} 36 ${X(10)} 50 ${X(10)} 74 C${X(10)} 96 ${X(18)} 106 ${X(26)} 102 C${X(36)} 98 ${X(40)} 74 ${X(46)} 54 Z`
+        : `M${X(44)} 40 C${X(32)} 30 ${X(14)} 32 ${X(14)} 46 C${X(14)} 58 ${X(24)} 64 ${X(34)} 58 C${X(40)} 54 ${X(44)} 48 ${X(44)} 40 Z`;
+      s += sh(`<path d="${d}"/>`, earCol, { dx: sx * 3, dy: 4 });
+    }
+  }
+  if (c.blush !== false) s += `<ellipse cx="32" cy="90" rx="7" ry="4.5" fill="#ff7fa6" fill-opacity=".45"/><ellipse cx="96" cy="90" rx="7" ry="4.5" fill="#ff7fa6" fill-opacity=".45"/>`;
+  if (c.brows) s += `<ellipse cx="44" cy="58" rx="6" ry="4" fill="${c.brows}"/><ellipse cx="84" cy="58" rx="6" ry="4" fill="${c.brows}"/>`;
+  s += eyes(c);
+  // big nose and mouth
+  s += `<path d="M52 84 C52 78 76 78 76 84 C76 90 68 95 64 95 C60 95 52 90 52 84 Z" fill="${c.nose || OL}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` + dot(59, 83, 2.6, '#fff', 0.8);
+  s += dogMouth(c.mouth);
+  if (c.extra) s += c.extra;
+  return s;
+}
+
+function dogMouth(m) {
+  const smile = `<path d="M64 95 V100 M52 99 Q58 106 64 100 Q70 106 76 99" ${stroke(3.5)}/>`;
+  switch (m) {
+    case 'pant': return `<path d="M50 100 Q64 104 78 100 Q76 112 64 112 Q52 112 50 100 Z" fill="#a8364e" stroke="${OL}" stroke-width="3.2" stroke-linejoin="round"/>` +
+      `<path d="M57 104 H71 V114 A7 7 0 0 1 57 114 Z" fill="#ff8fa8" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M64 106 V113" stroke="#e0607e" stroke-width="2" stroke-linecap="round"/>`;
+    case 'tongue': return `<path d="M60 101 V107 A4 4 0 0 0 68 107 V101 Z" fill="#ff8fa8" stroke="${OL}" stroke-width="2.5"/>` + smile;
+    case 'flat': return `<path d="M64 95 V100 M54 103 Q64 99 74 103" ${stroke(3.5)}/>`;
+    case 'o': return `<path d="M64 95 V99" ${stroke(3.5)}/><ellipse cx="64" cy="105" rx="5" ry="5.5" fill="#a8364e" stroke="${OL}" stroke-width="3"/>`;
+    default: return smile;
+  }
+}
+
+const spots = (col, list) => () => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`).join('');
+const DOGS = [
+  { name: 'Biscuit', fur: '#e8b04f', earFur: '#cf9030', snout: '#f8dca0', ears: 'flop', eyes: 'happy', mouth: 'pant' },
+  { name: 'Rusty', fur: '#c8642e', earFur: '#b0521f', earIn: '#e8a07a', snout: '#f0c9a0', ears: 'up', eyes: 'open', mouth: 'tongue', brows: '#e8a46a' },
+  { name: 'Pepper', fur: '#fffaf6', earFur: '#3a3a48', snout: '#ffffff', ears: 'flop', eyes: 'big', mouth: 'w',
+    pattern: spots('#3a3a48', [[34, 52, 5], [92, 48, 6], [74, 40, 3.5], [100, 70, 4], [26, 78, 4], [52, 42, 3]]) },
+  { name: 'Max', fur: '#d9843a', earFur: '#7a4a2a', snout: '#fffaf6', ears: 'flop', eyes: 'open', mouth: 'tongue',
+    pattern: () => '<path d="M58 34 C58 50 54 64 50 80 H78 C74 64 70 50 70 34 Z" fill="#fffaf6"/>' },
+  { name: 'Blue', fur: '#7d93b0', earFur: '#5d7190', earIn: '#d99a7a', snout: '#f3e3cf', ears: 'up', eyes: 'wink', mouth: 'pant',
+    pattern: spots('#5d7190', [[36, 50, 4], [88, 46, 3.5], [70, 40, 3], [98, 66, 3.5], [28, 70, 3]]), brows: '#d9945a' },
+  { name: 'Coco', fur: '#7a4a2e', earFur: '#5e3620', snout: '#9a6444', ears: 'flop', eyes: 'content', mouth: 'w' },
+  { name: 'Ziggy', fur: '#7d8794', earIn: '#e8b0c0', snout: '#ffffff', iris: '#6fc3ff', ears: 'up', eyes: 'open', mouth: 'tongue', blush: false,
+    pattern: () => '<path d="M64 46 C56 58 40 60 30 70 C24 80 26 100 34 112 H94 C102 100 104 80 98 70 C88 60 72 58 64 46 Z" fill="#ffffff"/>' },
+  { name: 'Pip', fur: '#f0953a', earIn: '#ffd0b0', snout: '#ffffff', ears: 'up', eyes: 'happy', mouth: 'pant',
+    pattern: () => '<path d="M60 34 C60 52 54 64 44 76 H84 C74 64 68 52 68 34 Z" fill="#ffffff"/>' },
+  { name: 'Shadow', fur: '#34323e', earFur: '#24222c', snout: '#6e6a80', iris: '#c98a3a', ears: 'flop', eyes: 'surprised', mouth: 'o', nose: '#14121a' },
+  { name: 'Waffles', fur: '#e8cc9a', earFur: '#4a3a3a', snout: '#8a7068', nose: '#24181a', ears: 'fold', eyes: 'smug', mouth: 'flat', blush: false,
+    pattern: () => '<path d="M50 46 Q56 50 62 46 M66 46 Q72 50 78 46" fill="none" stroke="#c9a46a" stroke-width="3" stroke-linecap="round"/>' },
+  { name: 'Honey', fur: '#e88a3a', earIn: '#ffe0c0', snout: '#fff4e4', ears: 'up', eyes: 'smug', mouth: 'w',
+    pattern: () => '<ellipse cx="30" cy="90" rx="16" ry="14" fill="#fff4e4"/><ellipse cx="98" cy="90" rx="16" ry="14" fill="#fff4e4"/>', brows: '#fff4e4' },
+  { name: 'Teddy', fur: '#e8b88a', ruff: '#d9a070', earFur: '#d9a070', snout: '#f8dcc0', ears: 'flop', eyes: 'big', mouth: 'tongue' },
+  { name: 'Patch', fur: '#fffaf6', earFur: '#a0643a', snout: '#ffffff', ears: 'fold', eyes: 'open', mouth: 'pant',
+    pattern: () => '<path d="M70 50 C78 42 100 44 102 62 C104 80 86 84 76 76 C68 70 66 58 70 50 Z" fill="#a0643a"/>' },
+  { name: 'Duke', fur: '#c8843a', earFur: '#3a2e2a', earIn: '#8a5a4a', snout: '#e8c08a', ears: 'up', eyes: 'grumpy', mouth: 'flat', blush: false,
+    pattern: () => '<path d="M34 34 C44 50 54 58 64 60 C74 58 84 50 94 34 Z" fill="#3a2e2a"/>' },
+];
+
 // ---------- Mahjong ----------
 const MJ = { blue: '#1f5fae', green: '#1f8a4c', red: '#d2322d', ink: '#1d2433' };
 const CJK = `font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Hiragino Sans GB',sans-serif" font-weight="700" paint-order="stroke" stroke-linejoin="round"`;
@@ -479,6 +559,7 @@ function write(sub, name, data) {
 }
 for (const [name, fn] of Object.entries(UI)) write('ui', `${name}.svg`, fn());
 CATS.forEach((c, i) => write('cats', `cat${String(i + 1).padStart(2, '0')}.svg`, svg(catHead(c))));
+DOGS.forEach((c, i) => write('dogs', `dog${String(i + 1).padStart(2, '0')}.svg`, svg(dogHead(c))));
 for (let i = 0; i < 36; i++) write('mahjong', `m${String(i).padStart(2, '0')}.svg`, mjSvg(mjFace(i)));
-console.log(`Wrote ${Object.keys(UI).length} ui, ${CATS.length} cats, 36 mahjong faces to ${ROOT}`);
+console.log(`Wrote ${Object.keys(UI).length} ui, ${CATS.length} cats, ${DOGS.length} dogs, 36 mahjong faces to ${ROOT}`);
 console.log('Cat names in order:', CATS.map((c) => c.name).join(', '));

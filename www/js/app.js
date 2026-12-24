@@ -23,18 +23,13 @@ import { gridlockHomeScreen, gridlockGameScreen, gridlockHelp, gridlockCardArt }
 import { crateHomeScreen, crateGameScreen, crateHelp, crateCardArt } from './crate-game.js';
 import { arrowHomeScreen, arrowGameScreen, arrowHelp, arrowCardArt } from './arrow-game.js';
 import { chessHomeScreen, chessGameScreen, chessHelp, chessCardArt } from './chess-game.js';
-import { ropeHomeScreen, ropeGameScreen, ropeHelp, ropeCardArt } from './rope-game.js';
 import { snipHomeScreen, snipLobbyScreen, snipGameScreen, snipHelp, snipCardArt, SNIP_LEVEL_COUNT } from './snip-game.js';
-import { turtleHubScreen, turtleGameScreen, turtleHelp, turtleCardArt, TURTLE_GAMES } from './turtle/hub.js';
-import { heroHubScreen, heroBuilderScreen, heroGameScreen, heroHelp, heroCardArt } from './hero/hub.js';
 import { matesHubScreen, matesLobbyScreen, matesGameScreen, matesHelp, matesCardArt, matesProgress } from './mates/hub.js';
 import { duoHubScreen, duoLobbyScreen, duoGameScreen, duoHelp, duoCardArt } from './duo/hub.js';
 import { casinoHubScreen, casinoGameScreen, casinoHelp, casinoCardArt } from './casino/hub.js';
 import { potionHomeScreen, potionGameScreen, potionHelp, potionCardArt } from './potion-game.js';
-import { motoHubScreen, motoGarageScreen, motoGameScreen, motoHelp, motoCardArt } from './moto/hub.js';
 import { landgrabHomeScreen, landgrabGameScreen, landgrabHelp, landgrabCardArt } from './landgrab-game.js';
 import { snakeHomeScreen, snakeGameScreen, snakeHelp, snakeCardArt } from './snake-game.js';
-import { yetiHubScreen, yetiGameScreen, yetiHelp, yetiCardArt, YETI_GAMES } from './yeti/hub.js';
 import { pressHomeScreen, pressGameScreen, pressHelp, pressCardArt } from './press-game.js';
 import { mahjongHomeScreen, mahjongGameScreen, mahjongHelp } from './mahjong-game.js';
 import { wheelHomeScreen, wheelGameScreen, wheelHelp } from './wheel-game.js';
@@ -45,7 +40,6 @@ import { stickerHomeScreen, stickerGameScreen, stickerHelp, stickerCardArt } fro
 import { paintHomeScreen, paintGameScreen, paintHelp, paintCardArt, paintProgress } from './paint-game.js';
 import { crossHomeScreen, crossGameScreen, crossHelp } from './crossword-game.js';
 import { wsHomeScreen, wsGameScreen, wsHelp } from './wordsearch-game.js';
-import { gymScreen, gymSkillScreen, gymSafety, gymCardArt, gymProgress } from './gym-game.js';
 import { meowHomeScreen, meowGameScreen, meowLevelsScreen, meowCatsScreen, loadLevels, meowHelp } from './meow-game.js';
 
 // ---------- Theme ----------
@@ -80,10 +74,10 @@ const SCREENS = {
   games: landingScreen, home: homeScreen, meow: meowHomeScreen, me: statsScreen,
   sort: sortHomeScreen, sortgame: sortGameScreen, sortlevels: sortLevelsScreen,
   solitaire: solitaireScreen,
-  treat: treatHomeScreen, treatgame: treatGameScreen, block: blockScreen, gym: gymScreen, gymskill: gymSkillScreen, bubble: bubbleHomeScreen, bubblegame: bubbleGameScreen,
+  treat: treatHomeScreen, treatgame: treatGameScreen, block: blockScreen, bubble: bubbleHomeScreen, bubblegame: bubbleGameScreen,
   cross: crossHomeScreen, crossgame: crossGameScreen, ws: wsHomeScreen, wsgame: wsGameScreen,
   g2048: screen2048, mines: minesHomeScreen, minesgame: minesGameScreen, guess: guessHomeScreen, guessgame: guessGameScreen,
-  hashi: hashiHomeScreen, hashigame: hashiGameScreen, gridlock: gridlockHomeScreen, gridlockgame: gridlockGameScreen, crate: crateHomeScreen, crategame: crateGameScreen, potion: potionHomeScreen, potiongame: potionGameScreen, arrow: arrowHomeScreen, arrowgame: arrowGameScreen, chess: chessHomeScreen, chessgame: chessGameScreen, rope: ropeHomeScreen, ropegame: ropeGameScreen, snip: snipHomeScreen, sniplobby: snipLobbyScreen, snipgame: snipGameScreen, mates: matesHubScreen, mateslobby: matesLobbyScreen, matesgame: matesGameScreen, turtle: turtleHubScreen, turtlegame: turtleGameScreen, hero: heroHubScreen, herobuilder: heroBuilderScreen, herogame: heroGameScreen, duo: duoHubScreen, duolobby: duoLobbyScreen, duogame: duoGameScreen, casino: casinoHubScreen, casinogame: casinoGameScreen, press: pressHomeScreen, pressgame: pressGameScreen, yeti: yetiHubScreen, yetigame: yetiGameScreen, moto: motoHubScreen, motogarage: motoGarageScreen, motogame: motoGameScreen, landgrab: landgrabHomeScreen, landgrabgame: landgrabGameScreen, snake: snakeHomeScreen, snakegame: snakeGameScreen,
+  hashi: hashiHomeScreen, hashigame: hashiGameScreen, gridlock: gridlockHomeScreen, gridlockgame: gridlockGameScreen, crate: crateHomeScreen, crategame: crateGameScreen, potion: potionHomeScreen, potiongame: potionGameScreen, arrow: arrowHomeScreen, arrowgame: arrowGameScreen, chess: chessHomeScreen, chessgame: chessGameScreen, snip: snipHomeScreen, sniplobby: snipLobbyScreen, snipgame: snipGameScreen, mates: matesHubScreen, mateslobby: matesLobbyScreen, matesgame: matesGameScreen, duo: duoHubScreen, duolobby: duoLobbyScreen, duogame: duoGameScreen, casino: casinoHubScreen, casinogame: casinoGameScreen, press: pressHomeScreen, pressgame: pressGameScreen, landgrab: landgrabHomeScreen, landgrabgame: landgrabGameScreen, snake: snakeHomeScreen, snakegame: snakeGameScreen,
   mahjong: mahjongHomeScreen, mjgame: mahjongGameScreen,
   wheel: wheelHomeScreen, wheelgame: wheelGameScreen, pipe: pipeHomeScreen, pipegame: pipeGameScreen,
   spider: spiderHomeScreen, spidergame: spiderGameScreen,
@@ -212,7 +206,7 @@ function sudokuRules() {
 // ---------- Game picker (landing page) ----------
 // Each game: where it opens, its artwork, and a short progress line.
 export const GAMES = [];
-const CATEGORIES = ['Numbers', 'Logic', 'Words', 'Cards and tiles', 'Casual', 'Learn and move'];
+const CATEGORIES = ['Numbers', 'Logic', 'Words', 'Cards and tiles', 'Casual'];
 export function registerGame(g) { GAMES.push(g); }
 
 registerGame({
@@ -251,18 +245,13 @@ registerGame({
   progress: () => (store.block.best ? `Best ${store.block.best.toLocaleString('en-AU')}` : 'New game'),
 });
 registerGame({
-  id: 'gym', cat: 'Learn and move', screen: 'gym', name: 'Tumble Coach', tag: 'Gymnastics skills step by step', theme: 'g-gym',
-  art: () => gymCardArt(),
-  progress: () => gymProgress(),
-});
-registerGame({
   id: 'bubble', cat: 'Casual', screen: 'bubble', name: 'Bubble Pop', tag: 'Aim, match three, pop', theme: 'g-bubble',
   art: () => bubbleCardArt(),
   progress: () => bubbleProgress(),
 });
 registerGame({
-  id: 'meow', cat: 'Logic', screen: 'meow', name: 'Meowdoku', tag: 'One cat per row, column and colour', theme: 'g-meow',
-  art: () => `<div class="art-meow">${['#e3bb45', '#e8a7c0', '#9b80d6', '#7cc4a4', '#e3bb45', '#7fb2e5', '#e8a7c0', '#f0956a', '#9b80d6'].map((c, i) => `<i style="background:${c}">${i === 4 ? '<img src="img/art/cats/cat01.svg" alt="">' : ''}</i>`).join('')}</div>`,
+  id: 'meow', cat: 'Logic', screen: 'meow', name: 'Woofdoku', tag: 'One dog per row, column and colour', theme: 'g-meow',
+  art: () => `<div class="art-meow">${['#e3bb45', '#e8a7c0', '#9b80d6', '#7cc4a4', '#e3bb45', '#7fb2e5', '#e8a7c0', '#f0956a', '#9b80d6'].map((c, i) => `<i style="background:${c}">${i === 4 ? '<img src="img/art/dogs/dog01.svg" alt="">' : ''}</i>`).join('')}</div>`,
   progress: () => `Level ${store.meow.level + 1}`,
 });
 registerGame({
@@ -352,11 +341,6 @@ registerGame({
   progress: () => `Level ${store.potion.level + 1}`,
 });
 registerGame({
-  id: 'rope', cat: 'Casual', screen: 'rope', name: 'Sweet Drop', tag: 'Cut the ropes, feed the frog', theme: 'g-rope',
-  art: () => ropeCardArt(),
-  progress: () => `Level ${Math.min(store.rope.level + 1, 44)}`,
-});
-registerGame({
   id: 'duo', cat: 'Casual', screen: 'duo', name: 'Play Together', tag: 'Two-player games over wifi or Bluetooth', theme: 'g-duo',
   art: () => duoCardArt(),
   progress: () => { const n = Object.values(store.duo.played).reduce((a, b) => a + b, 0); return n ? `${n} games played` : '25 games for two'; },
@@ -372,11 +356,6 @@ registerGame({
   progress: () => matesProgress(),
 });
 registerGame({
-  id: 'moto', cat: 'Casual', screen: 'moto', name: 'Moto Mania', tag: 'Six motorbike games and a garage', theme: 'g-moto',
-  art: () => motoCardArt(),
-  progress: () => `${(store.moto.coins || 0).toLocaleString('en-AU')} coins`,
-});
-registerGame({
   id: 'landgrab', cat: 'Casual', screen: 'landgrab', name: 'Land Grab', tag: 'Loop out, claim land, cut trails', theme: 'g-landgrab',
   art: () => landgrabCardArt(),
   progress: () => (store.landgrab.best ? `Best ${store.landgrab.best.toFixed(1)}%` : 'Nine animals to beat'),
@@ -385,21 +364,6 @@ registerGame({
   id: 'snake', cat: 'Casual', screen: 'snake', name: 'Slither Snacks', tag: 'Eat, grow and outsmart the snakes', theme: 'g-snake',
   art: () => snakeCardArt(),
   progress: () => (store.snake.best ? `Best length ${store.snake.best.toLocaleString('en-AU')}` : '14 snakes to beat'),
-});
-registerGame({
-  id: 'turtle', cat: 'Casual', screen: 'turtle', name: 'Turtle Bay', tag: 'Eight games starring turtles', theme: 'g-turtle',
-  art: () => turtleCardArt(),
-  progress: () => { const n = Object.keys(store.turtle.best).length; return n ? `${n} of ${TURTLE_GAMES.length} played` : 'New game'; },
-});
-registerGame({
-  id: 'hero', cat: 'Casual', screen: 'hero', name: 'Marvel Heroes', tag: "Seven games with Earth's mightiest heroes", theme: 'g-hero',
-  art: () => heroCardArt(),
-  progress: () => `${(store.hero.coins || 0).toLocaleString('en-AU')} coins`,
-});
-registerGame({
-  id: 'yeti', cat: 'Casual', screen: 'yeti', name: 'Yeti Games', tag: 'Eleven silly sports for a yeti and a penguin', theme: 'g-yeti',
-  art: () => yetiCardArt(),
-  progress: () => { const n = Object.keys(store.yeti.best).length; return n ? `${n} of ${YETI_GAMES.length} played` : 'New game'; },
 });
 registerGame({
   id: 'press', cat: 'Casual', screen: 'press', name: 'Pressure Point', tag: 'One button, one tricky rule', theme: 'g-press',
@@ -434,20 +398,15 @@ const SEARCH_WORDS = {
   duo: 'two player friend multiplayer wifi bluetooth connect four chess draughts checkers reversi othello battleships dots boxes noughts crosses tic tac toe mancala nine mens morris five in a row gomoku memory duel air hockey paddle ball pong tank duel light cycles tron sumo bumpers penalty shootout soccer football word duel tug of war quick draw 8 ball eight ball pool billiards snooker ludo snakes and ladders dice computer',
   casino: 'blackjack poker texas holdem roulette craps dice baccarat video poker jacks or better pokies slots chips cards',
   mates: 'two player co-op coop platformer platform jump controller gamepad pip bo twin trek ember frost tall order rope mates flip side colour blocks key keepers seesaw night lights lava climb coin rush heavy lifting swap shop scroll sprint bug stomp updraft slippery slopes block builders jetpack pals bomb squad',
-  turtle: 'hatchling dash reef glide jelly snack shell stack river hop shell match tortoise trek turtle race',
-  yeti: 'penguin batting orca splash glacier bounce albatross ride flamingo golf big wave stage dive freeride jungle swing llama spit icicle climb grand tour',
-  moto: 'motorbike motorcycle bike moto rush hill rider stunt park rush hour rider bike park delivery dash garage',
-  hero: 'marvel spider man spiderman web swing hero hq power match shield throw captain america villain lockdown infinity stones hero builder avengers',
   snip: 'two player friend multiplayer paper cut',
   landgrab: 'paper io territory trail two player friend multiplayer',
   snake: 'snake io slither worm grow two player friend multiplayer',
   sudoku: 'numbers grid',
   gridlock: 'rush hour cars traffic jam parking',
   hashi: 'island hop bridges hashiwokakero',
-  meow: 'cats queens star battle',
+  meow: 'dogs puppy meowdoku cats queens star battle',
   sort: 'cat sort water sort ball sort',
   arrow: 'arrows tap away',
-  rope: 'cut the rope sweet drop frog candy',
   treat: 'match 3 candy crush',
   ws: 'word search find words',
   cross: 'crossword clues',
@@ -457,7 +416,6 @@ const SEARCH_WORDS = {
   2048: 'merge tiles',
   sol: 'klondike patience cards', spider: 'patience cards', mahjong: 'tiles solitaire', block: 'blocks tetris puzzle', bubble: 'bubble shooter pop match three balls aim endless', pipe: 'flow connect the dots',
   potion: 'water sort colours', crate: 'sokoban boxes push', press: 'button reaction', jigsaw: 'puzzle picture pieces', sticker: 'stickers scenes',
-  gym: 'gymnastics tumbling tumble freestyle parkour cartwheel handstand forward roll backward roll bridge walkover round off handspring split leap jump vault kong safety roll coach learn skills exercise',
   paint: 'colour by numbers color pixel art painting pictures colouring',
 };
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -642,8 +600,6 @@ function statsScreen() {
         ${row('star', 'Paint Pixels pictures finished', Object.values(store.paint.pics).filter((s) => s.completed).length)}
         ${row('fire', 'Pressure Point best level', store.press.reached)}
         ${row('sparkles', 'Arrow Away levels', store.arrow.level)}
-        ${row('star', 'Sweet Drop stars', Object.values(store.rope.stars).reduce((a, b) => a + b, 0))}
-        ${row('star', 'Infinity Stones claimed', store.hero.level.stones || 0)}
         ${row('gem-stone', 'Casino Night chips', (store.casino.chips || 0).toLocaleString('en-AU'))}
         ${row('crown', 'Casino Night best balance', (store.casino.best || 0).toLocaleString('en-AU'))}
         ${row('crown', 'Chess games won', store.chess.stats.won)}
@@ -663,11 +619,6 @@ function statsScreen() {
         ${row('trophy', 'Levels finished', store.treat.level)}
         ${row('star', 'Stars collected', Object.values(store.treat.stars).reduce((a, b) => a + b, 0))}
       </div>
-      <div class="section-title">Tumble Coach</div>
-      <div class="card stat-group">
-        ${row('trophy', 'Skills learnt', Object.values(store.gym.status).filter((v) => v === 2).length)}
-        ${row('star', 'Skills you are learning', Object.values(store.gym.status).filter((v) => v === 1).length)}
-      </div>
       <div class="section-title">Block Pounce</div>
       <div class="card stat-group">
         ${row('crown', 'Best score', (store.block.best || 0).toLocaleString('en-AU'))}
@@ -684,7 +635,7 @@ function statsScreen() {
       <div class="card stat-group">
         ${row('party-popper', 'Levels finished', store.sort.level)}
       </div>
-      <div class="section-title">Meowdoku</div>
+      <div class="section-title">Woofdoku</div>
       <div class="card stat-group">
         ${row('paw-prints', 'Levels solved', store.meow.level)}
         ${row('calendar', 'Time spent', fmtTime(store.meow.totalTime))}
@@ -745,9 +696,9 @@ function settingsScreen() {
         ${toggle('showTimer', 'Show timer')}
         ${toggle('unlimitedHints', 'Unlimited hints', 'Otherwise you get 3 per game')}
       </div>
-      <div class="section-title">Meowdoku</div>
+      <div class="section-title">Woofdoku</div>
       <div class="card set-group">
-        ${toggle('meowAutoX', 'Show blocked cells', 'Mark cells that a cat already rules out with a small dot')}
+        ${toggle('meowAutoX', 'Show blocked cells', 'Mark cells that a dog already rules out with a small dot')}
         ${toggle('meowTimer', 'Show timer')}
       </div>
       <div class="section-title">Updates</div>
@@ -760,7 +711,7 @@ function settingsScreen() {
       <div class="section-title">More</div>
       <div class="card set-group">
         <button class="set-row" data-act="rules"><div class="txt">How to play Sudoku</div></button>
-        <button class="set-row" data-act="meowrules"><div class="txt">How to play Meowdoku</div></button>
+        <button class="set-row" data-act="meowrules"><div class="txt">How to play Woofdoku</div></button>
         <button class="set-row" data-act="sortrules"><div class="txt">How to play Cosy Cat Sort</div></button>
         <button class="set-row" data-act="solrules"><div class="txt">How to play Solitaire</div></button>
         <button class="set-row" data-act="rules-more"><div class="txt">How to play the other games</div></button>
@@ -769,7 +720,6 @@ function settingsScreen() {
         <button class="set-row" data-act="treatrules"><div class="txt">How to play Treat Twist</div></button>
         <button class="set-row" data-act="blockrules"><div class="txt">How to play Block Pounce</div></button>
         <button class="set-row" data-act="whatsnew"><div class="txt">What's new</div></button>
-        <button class="set-row" data-act="gymsafety"><div class="txt">Tumble Coach safety tips</div></button>
         <button class="set-row" data-act="about"><div class="txt">About and credits</div></button>
         <button class="set-row" data-act="reset"><div class="txt" style="color:var(--err)">Reset all progress</div></button>
       </div>`;
@@ -797,12 +747,11 @@ function settingsScreen() {
     else if (a === 'solrules') solHelp();
     else if (a === 'treatrules') treatHelp();
     else if (a === 'crossrules') crossHelp();
-    else if (a === 'rules-more') sheet(`<h2>How to play</h2>${[['2048', '2048'], ['mines', 'Minesweeper'], ['guess', 'Guesswork'], ['wheel', 'Word Wheel'], ['pipe', 'Pipeline'], ['mahjong', 'Mahjong Garden'], ['spider', 'Spider Solitaire'], ['jigsaw', 'Jigsaw'], ['sticker', 'Sticker Studio'], ['paint', 'Paint Pixels'], ['hashi', 'Island Hop'], ['gridlock', 'Gridlock'], ['crate', 'Crate Mate'], ['potion', 'Potion Pour'], ['arrow', 'Arrow Away'], ['chess', 'Chess'], ['rope', 'Sweet Drop'], ['snip', 'Snip Buddies'], ['bubble', 'Bubble Pop'], ['mates', 'Jump Mates'], ['turtle', 'Turtle Bay'], ['hero', 'Marvel Heroes'], ['duo', 'Play Together'], ['casino', 'Casino Night'], ['press', 'Pressure Point'], ['yeti', 'Yeti Games'], ['moto', 'Moto Mania'], ['landgrab', 'Land Grab'], ['snake', 'Slither Snacks']].map(([k, n]) => `<button class="sheet-item" data-h="${k}">${n}</button>`).join('')}`, {
-      onMount(node, close) { node.addEventListener('click', (ev) => { const b = ev.target.closest('[data-h]'); if (!b) return; close(); ({ 2048: help2048, mines: minesHelp, guess: guessHelp, wheel: wheelHelp, pipe: pipeHelp, mahjong: mahjongHelp, spider: spiderHelp, jigsaw: jigsawHelp, sticker: stickerHelp, paint: paintHelp, hashi: hashiHelp, gridlock: gridlockHelp, crate: crateHelp, potion: potionHelp, arrow: arrowHelp, chess: chessHelp, rope: ropeHelp, snip: snipHelp, bubble: () => bubbleHelp(), mates: () => matesHelp(), turtle: () => turtleHelp(), hero: () => heroHelp(), duo: () => duoHelp(), casino: () => casinoHelp(), press: () => pressHelp(), yeti: () => yetiHelp(), moto: () => motoHelp(), landgrab: () => landgrabHelp(), snake: () => snakeHelp() })[b.dataset.h](); }); },
+    else if (a === 'rules-more') sheet(`<h2>How to play</h2>${[['2048', '2048'], ['mines', 'Minesweeper'], ['guess', 'Guesswork'], ['wheel', 'Word Wheel'], ['pipe', 'Pipeline'], ['mahjong', 'Mahjong Garden'], ['spider', 'Spider Solitaire'], ['jigsaw', 'Jigsaw'], ['sticker', 'Sticker Studio'], ['paint', 'Paint Pixels'], ['hashi', 'Island Hop'], ['gridlock', 'Gridlock'], ['crate', 'Crate Mate'], ['potion', 'Potion Pour'], ['arrow', 'Arrow Away'], ['chess', 'Chess'], ['snip', 'Snip Buddies'], ['bubble', 'Bubble Pop'], ['mates', 'Jump Mates'], ['duo', 'Play Together'], ['casino', 'Casino Night'], ['press', 'Pressure Point'], ['landgrab', 'Land Grab'], ['snake', 'Slither Snacks']].map(([k, n]) => `<button class="sheet-item" data-h="${k}">${n}</button>`).join('')}`, {
+      onMount(node, close) { node.addEventListener('click', (ev) => { const b = ev.target.closest('[data-h]'); if (!b) return; close(); ({ 2048: help2048, mines: minesHelp, guess: guessHelp, wheel: wheelHelp, pipe: pipeHelp, mahjong: mahjongHelp, spider: spiderHelp, jigsaw: jigsawHelp, sticker: stickerHelp, paint: paintHelp, hashi: hashiHelp, gridlock: gridlockHelp, crate: crateHelp, potion: potionHelp, arrow: arrowHelp, chess: chessHelp, snip: snipHelp, bubble: () => bubbleHelp(), mates: () => matesHelp(), duo: () => duoHelp(), casino: () => casinoHelp(), press: () => pressHelp(), landgrab: () => landgrabHelp(), snake: () => snakeHelp() })[b.dataset.h](); }); },
     });
     else if (a === 'wsrules') wsHelp();
     else if (a === 'blockrules') blockHelp();
-    else if (a === 'gymsafety') gymSafety();
     else if (a === 'about') app.go('about');
     else if (a === 'whatsnew') whatsNewSheet(WHATS_NEW.slice(0, 2));
     else if (a === 'reset') {
@@ -822,25 +771,19 @@ function aboutScreen() {
     <div class="scroll">
       <div class="home-hero">${brandSvg}<div class="app-name">GameHub</div><div class="tagline">Version ${esc(native.versionName())}</div></div>
       <div class="card credits">
-        <p>An ad-free collection of logic puzzles. Every Sudoku is generated on your phone with exactly one solution, and every Meowdoku level can be solved with logic alone.</p><br>
+        <p>An ad-free collection of logic puzzles. Every Sudoku is generated on your phone with exactly one solution, and every Woofdoku level can be solved with logic alone.</p><br>
         <p>Your progress stays on this device. The app only goes online to check GitHub for updates, which you can turn off in Settings.</p><br>
         <p><b>Words.</b> Word lists are based on SCOWL, copyright Kevin Atkinson and contributors, used under its permissive licence (see levels/WORDLIST-LICENSE.txt).</p><br>
         <p><b>Casino Night.</b> Play chips only; no real money is used or won. Cards, chips and dice are from Kenney's Boardgame Pack (kenney.nl, CC0), and the table felt is "Felt Backgrounds" by jbp4444 (opengameart.org, CC0). The pokies symbols are from the Slot Machine Resource Pack by Molly "Cougarmint" Willits (opengameart.org, CC-BY 3.0). The roulette wheel and tables are drawn by the app.</p><br>
         <p><b>Treat Twist.</b> The candies, jelly, biscuits, chocolate, bow, sweets, scenery and burst are from Melissa Krautheim's Candy Match 3, and the lollipop is from lumimae's candy pack 1, both CC0 from opengameart.org. The pink star, wrapped treats and liquorice lock were drawn for GameHub.</p><br>
         <p><b>Chess.</b> The chess pieces are the Cburnett set by Colin M.L. Burnett, from Wikimedia Commons, used under the BSD licence (see img/chess/LICENSE.txt).</p><br>
-        <p><b>Sweet Drop.</b> The sweet, stars, bubbles and spikes are from Kenney's Platformer Art Candy and Jumper Pack, and the frog is from Kenney's Animal Pack (kenney.nl, CC0).</p><br>
         <p><b>Play Together.</b> Discs, stones, chips, beads, box tiles, card backs, X and O marks, paddles, motorbikes and explosions are from Kenney's Puzzle Pack 2, Boardgame Pack, UI Pack, Racing Pack and Pirate Pack (kenney.nl, CC0). The warships are the Sea Warfare set by Lowder2, the balloons are by emacsabino and the football is by gothicfan95, all CC0 from opengameart.org. The chess pieces are the Cburnett set (see Chess above). Memory Duel's animal pictures are from Kenney's Animal Pack (kenney.nl, CC0). The pawns and dice in Ludo and Snakes and Ladders are from Kenney's Boardgame Pack and the snake heads from Kenney's Animal Pack (kenney.nl, CC0); the boards, snakes and ladders are drawn by the app. Word Duel checks words against the SCOWL lists used across the app. The pullers, cowboys and goalkeepers in Tug of War, Quick Draw and Penalty Shootout are from Kenney's Toon Characters, and the Sumo Bumpers are from Kenney's Shape Characters, and the tanks, shells and explosions in Tank Duel are from Kenney's Tanks pack (kenney.nl, CC0). Air Hockey, Paddle Ball, 8 Ball and the boards are drawn by the app.</p><br>
         <p><b>Playing in a browser.</b> The QR code that lets a friend join from their browser is made with QR Code Generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.</p><br>
         <p><b>Snip Buddies.</b> Faces, tiles, balloons and clouds are from Kenney's Shape Characters and Background Elements (kenney.nl, CC0). Snipping uses polygon-clipping by Mike Fogel (MIT licence), with splaytree (MIT) and robust-predicates (Unlicense).</p><br>
-        <p><b>Turtle Bay.</b> The turtles, tortoises, crab, jellyfish, gull, kelp, coral and lily pad are by Poly by Google, the green turtle by jeremy, the long-necked turtle by Crispy_Prawn and the seagrass by Laney XR Labs, all under CC-BY 3.0 (creativecommons.org/licenses/by/3.0). The fish, lettuce, log and rock are by Quaternius and the bag by Kenney (CC0). All were found on poly.pizza and rendered into pictures for this app. River Hop's cars and trees come from Moto Mania.</p><br>
-        <p><b>Marvel Heroes.</b> An unofficial fan project, not made or endorsed by Marvel or Disney. Marvel characters, names and related marks belong to Marvel. All hero artwork is drawn by the app on Kenney's Toon Characters; robots and gems are from Kenney's Robot Pack and Puzzle Pack 2 (kenney.nl, CC0). Thor's hammer is "mjolner" by OZZYBOI and the arc reactor is "Arc Reactor" by Heiko Jakob, both from poly.pizza under CC-BY 3.0 (creativecommons.org/licenses/by/3.0).</p><br>
         <p><b>Bubble Pop.</b> The bubble shine is "Transparent Bubble (Soap Bubble)" by aloknarula and the sea is "Underwater scene (loopable)" by Scribe, both CC0 from opengameart.org. The bubbles and launcher are drawn by the app.</p><br>
-        <p><b>Moto Mania.</b> The motorbikes and the scooter are by Poly by Google, and the dirt bike is by Corentin Fatus, all under CC-BY 3.0 (creativecommons.org/licenses/by/3.0), found on poly.pizza. Riders, cars, roads, buildings, food and scenery are from Kenney's Mini Characters, Car Kit, City Kits, Racing Kit, Food Kit and Nature Kit (kenney.nl, CC0). 3D drawing uses three.js (MIT licence).</p><br>
         <p><b>Land Grab.</b> The animals are from Kenney's Animal Pack (kenney.nl, CC0). The field and land are drawn by the app.</p><br>
         <p><b>Slither Snacks.</b> The snakes' faces are from Kenney's Shape Characters, and the glow on the snacks is from Kenney's Particle Pack (kenney.nl, CC0). The arena and snakes are drawn by the app.</p><br>
         <p><b>Paint Pixels.</b> The cartoon animals were drawn for this app (CC0). Every other picture is in the public domain, from Wikimedia Commons: natural history plates by John Gould, Edward Lear, Levaillant, Lilford, Thorburn, Hewitson, Hübner and Bloch, flowers by Pierre-Joseph Redouté, Curtis's Botanical Magazine, Thomé and Köhler, the USDA Pomological Watercolor Collection, Ernst Haeckel, storybook pictures by Beatrix Potter, Walter Crane and Kate Greenaway, and prints by Hokusai, Hiroshige and Kōno Bairei. Each picture's menu links to its original file.</p><br>
-        <p><b>Tumble Coach.</b> The coach figure and its animations are drawn by the app. The step-by-step sequence pictures (forward roll, backward roll, straight-leg forward roll, straddle backward roll, bridge, handstand, cartwheel, round-off, handstand to bridge, front handspring and front scale) are by Kingfiser, from Wikimedia Commons, under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Tumble Coach is a practice guide, not a replacement for a qualified coach.</p><br>
-        <p><b>Yeti Games.</b> The yeti, llama, ox and snake are by Quaternius (CC0). The penguin, orca, seal, albatross (a gull), giraffe, elephant, vulture, acacia, ibex, bighorn ram, surfboard and icicle are by Poly by Google, and the flamingo is by Хмара Сергей, all under CC-BY 3.0 (creativecommons.org/licenses/by/3.0). The snowboard is by Geldvillager and the bat by CreativeTrio (CC0). All were found on poly.pizza and rendered into pictures for this app.</p><br>
         <p><b>Artwork.</b> Animal, scenery and vehicle pictures are by Kenney (kenney.nl), released into the public domain under CC0. All other illustrations, including the cats, icons and Mahjong tiles, are original to GameHub.</p><br>
         <p><b>Inspiration.</b> GameHub is an independent app. It is not made by, endorsed by or affiliated with Easybrain, Oakever Games, Easetouch, King, Hungry Studio or any other game maker. Its games are our own takes on popular puzzle styles, with original artwork and names.</p><br>
         <p><a href="#" data-act="src">Source code and releases on GitHub</a></p>

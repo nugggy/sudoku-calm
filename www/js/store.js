@@ -48,19 +48,14 @@ const defaults = () => ({
   crate: { level: 0, best: {}, current: null },
   potion: { level: 0, current: null },
   chess: { current: null, level: 3, colour: 'w', flip: true, seenHelp: false, stats: { played: 0, won: 0, lost: 0, drawn: 0, bestLevelBeaten: 0 } },
-  rope: { level: 0, stars: {}, seenHelp: false },
   snip: { level: 0, done: {}, name: '', seenHelp: false },
-  turtle: { best: {}, played: {}, seen: {}, trek: { level: 0, stars: {} } },
   mates: { done: {}, best: {}, played: {}, seen: {}, padSwap: false }, // Jump Mates: done[game][level] = { s: star bits, t: best seconds }
-  hero: { best: {}, played: {}, seen: {}, level: {}, stars: {}, coins: 0, look: null, owned: [], pick: 'spidey', name: '' },
   duo: { name: '', wins: {}, played: {}, seen: {}, via: 'wifi' },
   casino: { chips: 1000, best: 1000, topups: 0, lastTopup: 0, stats: {}, seenHelp: false, seenGames: {} },
   arrow: { level: 0, current: null, seenHelp: false },
   press: { reached: 0, seenHelp: false },
   snake: { skin: 'lime', speed: 'normal', best: 0, kills: 0, played: 0, seenHelp: false },
   landgrab: { skin: 'pig', map: 'classic', speed: 'normal', best: 0, bests: {}, kills: 0, played: 0, seenHelp: false },
-  yeti: { best: {}, played: {}, seen: {}, tourBest: 0 },
-  moto: { coins: 0, owned: ['scooter'], bike: 'scooter', paint: {}, paints: ['factory'], rider: 'r1', best: {}, played: {}, seen: {}, level: {}, stars: {} },
   mahjong: { level: 0, best: {} },
   wheel: { level: 0, bonus: 0, hints: 5, current: null, revealed: {} },
   pipe: { level: 0 },
@@ -69,7 +64,6 @@ const defaults = () => ({
   sticker: { placed: {}, done: {}, numbers: true, last: 0 },
   paint: { pics: {}, favs: [], grid: true, autoNext: true }, // Paint Pixels: a summary per picture (the painted squares are kept under their own keys)
   block: { best: 0, games: 0, current: null },
-  gym: { status: {}, speed: 1, mirror: false, seenHelp: false }, // Tumble Coach: status[skill] = 1 learning, 2 can do it
   bubble: { level: 0, stars: {}, best: 0, games: 0, seenHelp: false }, // Bubble Pop: level = highest unlocked (from 0), stars[level] = 1 to 3, best = endless score
   sol: { draw: 1, current: null, next: {}, stats: { played: 0, won: 0, bestTime: 0, fewestMoves: 0, streak: 0, bestStreak: 0, bestScore: 0 } },
   meta: { installed: Date.now(), lastUpdateCheck: 0, skipVersion: '', opened: {}, openedSeeded: false, seenVersion: '' },

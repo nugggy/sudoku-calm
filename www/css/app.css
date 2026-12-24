@@ -31,7 +31,7 @@
   --tabbar-h: 64px;
   --font: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
-  /* Meowdoku palette */
+  /* Woofdoku (was Meowdoku) palette */
   --meow-bg: #f7f4ef;
   --meow-card: #ffffff;
   --meow-text: #5a4a42;
@@ -336,7 +336,7 @@ h1, h2, h3, p { margin: 0; }
 .credits { font-size: 13px; color: var(--muted); line-height: 1.5; padding: 4px 4px 0; }
 .credits a { color: var(--primary); }
 
-/* ---------- Meowdoku ---------- */
+/* ---------- Woofdoku (was Meowdoku) ---------- */
 .meow-theme .icon-btn { color: var(--meow-text); }
 .meow-home-hero { text-align: center; padding: 14px 0 6px; }
 .meow-home-hero img { width: 120px; height: 120px; animation: float 3s ease-in-out infinite; }

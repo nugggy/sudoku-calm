@@ -1,5 +1,5 @@
-// Meowdoku engine. An N x N board split into N colour regions.
-// Place N cats: one per row, one per column, one per region, and no two cats may touch (diagonals included).
+// Woofdoku engine (was Meowdoku). An N x N board split into N colour regions.
+// Place N dogs: one per row, one per column, one per region, and no two dogs may touch (diagonals included).
 // Pure functions so the level generator (Node) and the game (browser) share the same logic.
 
 import { mulberry32 } from './sudoku-engine.js';
@@ -91,7 +91,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
     const cells = blockedBy(n, regions, i).filter((k) => state[k] === UNKNOWN);
     if (cells.length) {
       return { type: 'cross', cells, tech: 1, focus: [i],
-        reason: 'A cat blocks its whole row, column and colour region, plus the cells touching it. Cross those out.' };
+        reason: 'A dog blocks its whole row, column and colour region, plus the cells touching it. Cross those out.' };
     }
   }
   // Tech 1b: a group with only one open cell left must hold the cat.
@@ -100,7 +100,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
     const open = G.cells.filter((i) => state[i] === UNKNOWN);
     if (open.length === 1) {
       return { type: 'cat', cell: open[0], tech: 1, focus: G.cells,
-        reason: `There is only one place left for a cat in ${describeGroup(G.kind, G.k, n)}.` };
+        reason: `There is only one place left for a dog in ${describeGroup(G.kind, G.k, n)}.` };
     }
   }
   const rowOf = (i) => (i / n) | 0, colOf = (i) => i % n;
@@ -115,7 +115,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
       if (open.every((i) => lineOf(i) === l)) {
         const cells = lines[l].filter((i) => state[i] === UNKNOWN && regions[i] !== R.k);
         if (cells.length) return { type: 'cross', cells, tech: 2, focus: open,
-          reason: `This colour region's cat has to be in ${word} ${l + 1}, so nothing else in that ${word} can have a cat.` };
+          reason: `This colour region's dog has to be in ${word} ${l + 1}, so nothing else in that ${word} can have a dog.` };
       }
     }
   }
@@ -128,7 +128,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
       if (open.every((i) => regions[i] === g)) {
         const cells = groups.regs[g].filter((i) => state[i] === UNKNOWN && !lines[l].includes(i));
         if (cells.length) return { type: 'cross', cells, tech: 2, focus: open,
-          reason: `${word[0].toUpperCase() + word.slice(1)} ${l + 1} can only get its cat from one colour region, so the rest of that region is ruled out.` };
+          reason: `${word[0].toUpperCase() + word.slice(1)} ${l + 1} can only get its dog from one colour region, so the rest of that region is ruled out.` };
       }
     }
   }
@@ -146,7 +146,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
         const cells = [];
         u.forEach((l) => lines[l].forEach((i) => { if (state[i] === UNKNOWN && !combo.includes(regions[i])) cells.push(i); }));
         if (cells.length) return { type: 'cross', cells, tech: 3, focus: combo.flatMap((g) => regOpen[g]),
-          reason: `These ${k} colour regions fit only inside ${k} ${word}, so their cats fill those ${word}. Everything else there is ruled out.` };
+          reason: `These ${k} colour regions fit only inside ${k} ${word}, so their dogs fill those ${word}. Everything else there is ruled out.` };
       }
     }
     // reverse: k lines whose open cells use only k regions
@@ -160,7 +160,7 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
         const cells = [];
         u.forEach((g) => groups.regs[g].forEach((i) => { if (state[i] === UNKNOWN && !combo.includes(lineOf(i))) cells.push(i); }));
         if (cells.length) return { type: 'cross', cells, tech: 3, focus: combo.flatMap((l) => lines[l]),
-          reason: `These ${k} ${word} can only get their cats from ${k} colour regions, so those regions have no cats anywhere else.` };
+          reason: `These ${k} ${word} can only get their dogs from ${k} colour regions, so those regions have no dogs anywhere else.` };
       }
     }
   }
@@ -173,11 +173,42 @@ export function findStep(n, regions, state, groups = groupsOf(n, regions)) {
       if (G.cells.includes(i) || G.cells.some((k) => state[k] === CAT)) continue;
       if (G.cells.every((k) => state[k] !== UNKNOWN || blocked.has(k))) {
         return { type: 'cross', cells: [i], tech: 4, focus: G.cells,
-          reason: `A cat here would block every open cell in ${describeGroup(G.kind, G.k, n)}, so this cell is ruled out.` };
+          reason: `A dog here would block every open cell in ${describeGroup(G.kind, G.k, n)}, so this cell is ruled out.` };
       }
     }
   }
+  // Tech 5: try a cat here, follow the cats it forces (groups left with one open cell), and hit a dead end.
+  for (let i = 0; i < n * n; i++) {
+    if (state[i] !== UNKNOWN) continue;
+    const dead = tryCat(n, regions, state, all, i);
+    if (dead) {
+      const chain = dead.forced.length;
+      const via = chain === 1 ? 'that forces another dog' : `that forces ${chain} more dogs`;
+      return { type: 'cross', cells: [i], tech: 5, focus: [...dead.forced, ...dead.group.cells],
+        reason: `Imagine a dog here: ${via} (lit up), and then ${describeGroup(dead.group.kind, dead.group.k, n)} has nowhere left for one. So this cell is ruled out.` };
+    }
+  }
   return null;
+}
+
+// Places a pretend dog at i and keeps adding dogs wherever a group has a single open cell left.
+// Returns {forced, group} when some group ends up with no room, or null if nothing breaks.
+function tryCat(n, regions, state, all, i, maxForced = 4) {
+  const s = state.slice(), forced = [];
+  const put = (k) => { s[k] = CAT; for (const b of blockedBy(n, regions, k)) if (s[b] === UNKNOWN) s[b] = CROSS; };
+  put(i);
+  for (;;) {
+    let next = -1;
+    for (const G of all) {
+      if (G.cells.some((k) => s[k] === CAT)) continue;
+      const open = G.cells.filter((k) => s[k] === UNKNOWN);
+      if (!open.length) return { forced, group: G };
+      if (open.length === 1 && next < 0) next = open[0];
+    }
+    if (next < 0 || forced.length >= maxForced) return null;
+    forced.push(next);
+    put(next);
+  }
 }
 
 function* combos(arr, k, start = 0, acc = []) {
@@ -185,21 +216,22 @@ function* combos(arr, k, start = 0, acc = []) {
   for (let i = start; i < arr.length; i++) { acc.push(arr[i]); yield* combos(arr, k, i + 1, acc); acc.pop(); }
 }
 
-const TECH_WEIGHT = { 1: 1, 2: 4, 3: 9, 4: 14 };
+const TECH_WEIGHT = { 1: 1, 2: 4, 3: 9, 4: 14, 5: 30 };
 
-// Solves using logic only. Returns {solved, score, hardest}.
+// Solves using logic only. Returns {solved, score, hardest, uses} where uses counts steps per technique.
 export function gradeLevel(n, regions) {
   const groups = groupsOf(n, regions);
   const state = new Array(n * n).fill(UNKNOWN);
+  const uses = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   let score = 0, hardest = 0, guard = 0;
   while (state.filter((s) => s === CAT).length < n && guard++ < 4000) {
     const s = findStep(n, regions, state, groups);
-    if (!s) return { solved: false, score, hardest };
-    score += TECH_WEIGHT[s.tech]; hardest = Math.max(hardest, s.tech);
+    if (!s) return { solved: false, score, hardest, uses };
+    score += TECH_WEIGHT[s.tech]; hardest = Math.max(hardest, s.tech); uses[s.tech]++;
     if (s.type === 'cat') state[s.cell] = CAT;
     else s.cells.forEach((i) => { state[i] = CROSS; });
   }
-  return { solved: true, score, hardest };
+  return { solved: true, score, hardest, uses };
 }
 
 // ---------- Generator ----------
@@ -315,11 +347,11 @@ export function findHint(level, state) {
   const { n, regions, solution } = level;
   const isSol = (i) => solution[(i / n) | 0] === i % n;
   const wrongCats = state.map((s, i) => s === CAT && !isSol(i) ? i : -1).filter((i) => i >= 0);
-  if (wrongCats.length) return { kind: 'mistake', cells: wrongCats, message: 'This cat is in the wrong spot. Tap it to remove it.' };
+  if (wrongCats.length) return { kind: 'mistake', cells: wrongCats, message: 'This dog is in the wrong spot. Tap it to remove it.' };
   const badCross = state.map((s, i) => s === CROSS && isSol(i) ? i : -1).filter((i) => i >= 0);
-  if (badCross.length) return { kind: 'mistake', cells: badCross.slice(0, 1), message: 'This cell was crossed out by mistake. A cat belongs here.' };
+  if (badCross.length) return { kind: 'mistake', cells: badCross.slice(0, 1), message: 'This cell was crossed out by mistake. A dog belongs here.' };
   const step = findStep(n, regions, state);
   if (step) return { kind: step.type, cells: step.type === 'cat' ? [step.cell] : step.cells, focus: step.focus, message: step.reason };
   const r = solution.findIndex((c, r2) => state[r2 * n + c] !== CAT);
-  return { kind: 'cat', cells: [r * n + solution[r]], message: 'Here is a cat to get you going.' };
+  return { kind: 'cat', cells: [r * n + solution[r]], message: 'Here is a dog to get you going.' };
 }

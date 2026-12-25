@@ -7,7 +7,7 @@ All your games in one place, with no ads.
 An ad-free Android games app with 30 game cards, grouped on one landing page:
 
 - **Sudoku.** Six difficulty levels from Easy to Extreme, notes, smart hints that explain the next move, mistake checking, scoring with row, column and box bonuses, statistics, and light and dark themes with five accent colours. A colourblind mode in Settings adds symbols, outlines and labels across the games wherever colour carries meaning.
-- **Woofdoku** (was Meowdoku). Place one dog in every row, column and colour region, with no two dogs touching. 3,000 hand-checked levels from 4×4 to 13×13 that get harder as you go. From level 1,716 the boards need chains of reasoning ("imagine a dog here..."), not just more dogs. Then endless generated levels.
+- **Woofdoku** (was Meowdoku). Place one dog in every row, column and colour region, with no two dogs touching. 3,000 hand-checked levels from 4×4 to 13×13 that get harder as you go. From level 1,716 the boards climb steadily, and chains of reasoning ("imagine a dog here...") creep in towards the end. Then endless generated levels.
 - **Cosy Cat Sort.** Shelves line both sides of a centre aisle. Pick up the cat nearest the aisle (matching neighbours come too), only place cats next to the same outfit, and gather four on one shelf to send them home. 600 pre-checked levels plus endless levels, Hard levels, boosters and a hint button.
 - **Crosswords.** 150 freeform crosswords from quick 7×7 minis to 11×11, with clues written in plain Australian English, an on-screen keyboard, and Letter, Check and Reveal helpers.
 - **Word Search.** 32 picture themes (Animals, Ocean, Australia, Space and more) across 1,050 puzzles, then endless repeats of the hardest. Grids grow from 8×8 to 15×15 and words run across and down, then diagonally, then backwards. From puzzle 51 there are more and longer words, and the spare letters hide look-alikes to catch you out. Spot a real word that is not on the list and you can add it to the bonus box (tap the star).
@@ -90,7 +90,7 @@ node tools/test-duo-ludo.mjs            # Ludo and Snakes and Ladders rules, boa
 node tools/test-bubble.mjs              # Bubble Pop rules, shots and that the levels can be cleared
 node tools/gen-meow-levels.mjs          # rebuild the Woofdoku level set
 node tools/gen-meow-extra.mjs           # append harder Woofdoku levels (keeps players' places)
-node tools/gen-meow-hard.mjs            # replace levels after 1,715 with chain-logic boards (keeps players' places)
+node tools/gen-meow-hard.mjs            # replace levels after 1,715 with a steady climb into chain logic (keeps players' places)
 node tools/gen-sort-levels.mjs 600      # rebuild the Cat Sort level set
 node tools/gen-solitaire-deals.mjs 500  # find winnable Solitaire deals
 node tools/gen-crosswords.mjs 150       # build crosswords from tools/crossword-bank.txt

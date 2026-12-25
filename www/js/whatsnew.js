@@ -2,6 +2,9 @@
 // tools/release.mjs uses the same text for the GitHub release notes (it will not publish a version missing here).
 // Keep each line short and plain: what was added or changed, from the player's point of view.
 export const WHATS_NEW = [
+  { v: '1.31.0', items: [
+    'Woofdoku: levels from 1,716 onwards were a big jump in difficulty, so they have been rebuilt. They now carry on smoothly from level 1,715 and get harder steadily, with the "imagine a dog here" chains turning up more often towards level 3,000.',
+  ] },
   { v: '1.30.0', items: [
     'Meowdoku is now Woofdoku. The cats have gone home and 14 new dogs have moved in, from Biscuit the golden retriever to Duke the shepherd. Your level and progress are kept.',
     'Woofdoku: levels from 1,716 onwards are new and much harder. They need chains of reasoning ("if a dog went here, what would it force?"), not more dogs, and the boards mix sizes from 8×8 to 12×12 so they look different. Hints explain the new step too.',
